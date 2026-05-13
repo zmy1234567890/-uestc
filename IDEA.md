@@ -3,8 +3,8 @@
 ##简单介绍
 作为我的随机信号分析课设之一————针对随机信号分析领域的智能体实现
 
-##claude的一些要求
--用中文回复我
+##一些要求
+
 -写代码时，针对信号相关的代码，必须要有brief introduction ,paramater(参数：我不知道是不是这个英文)，return
 -其他针对agent相关代码，让我知道起码的每个模块实现了什么功能
 
@@ -39,4 +39,4 @@
 - 依赖已安装：openai, numpy, scipy, matplotlib, streamlit, pywt, scikit-image, Pillow, sentence-transformers, PyPDF2
   
 ##RAG部分
-我不懂，你看着来，要多跟我讨论
+
