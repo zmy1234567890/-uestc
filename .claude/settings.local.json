@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(D:/ANACONDA/anaconda/envs/happy_llm/python.exe -m streamlit run web_demo.py --server.port 8501)"
+    ]
+  }
+}

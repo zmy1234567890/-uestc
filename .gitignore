@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+knowledge_cache/
+.streamlit/
+.env

@@ -1,0 +1,1 @@
+D:/ANACONDA/anaconda/envs/happy_llm/python.exe -m streamlit run d:/c_course/happy-llm/docs/chapter7/Agent/web_demo.py
