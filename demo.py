@@ -2,13 +2,13 @@ from src.core import Agent
 from src.tools import add, count_letter_in_string, compare, get_current_datetime, search_wikipedia, get_current_temperature
 
 from openai import OpenAI
-import os
+from config import DEEPSEEK_API_KEY, OPENAI_BASE_URL
 
 
 if __name__ == "__main__":
     client = OpenAI(
-        api_key=os.getenv("DEEPSEEK_API_KEY"),
-        base_url="https://api.deepseek.com",
+        api_key=DEEPSEEK_API_KEY,
+        base_url=OPENAI_BASE_URL,
     )
 
     response = client.chat.completions.create(

@@ -21,6 +21,7 @@ def fig_to_html(fig):
     # 返回带有样式的 HTML 图片标签
     return f'<img src="data:image/png;base64,{encoded}" style="max-width: 100%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">'
 
+
 def function_to_json(func) -> dict:
     # 定义 Python 类型到 JSON 数据类型的映射
     type_map = {

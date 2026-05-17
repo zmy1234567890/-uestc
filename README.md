@@ -27,10 +27,10 @@
 | 小波变换 | 2D DWT 多级分解，显示各子带系数 |
 
 ### 交互与扩展
-- **自然语言驱动**：LLM 自动分析用户需求，调用对应工具，迭代优化结果
+- **自然语言驱动**：LLM 自动分析用户需求，调用对应工具，支持最多 3 轮迭代调优
 - **文件上传**：支持 `.wav` / `.m4a` / `.png` / `.jpg` / `.txt` / `.csv`，自动存入信号缓冲区
 - **文件下载**：缓冲区中的信号可导出为 CSV / WAV / PNG 格式
-- **RAG 知识库**：本地嵌入 + 语义检索，为 Agent 提供领域知识支撑
+- **RAG 知识库**：基于 TF-IDF 的本地检索（零延迟加载，完全离线），可选 SentenceTransformer 语义升级
 - **图文混排**：一次对话可返回多张图片（<=3 张）+ 文字说明
 
 ## 项目架构
@@ -86,17 +86,18 @@ graph TB
 ```
 Agent/
 ├── web_demo.py          # Streamlit Web 入口，UI + 文件上传/下载
-├── requirements.txt     # Python 依赖列表
+├── demo.py              # 命令行演示脚本
+├── config.example.py    # API 配置模板（复制为 config.py 并填入密钥）
 ├── CLAUDE.md            # 项目开发指引
 ├── knowledge/           # RAG 知识库原始文档（.txt/.md）
-├── knowledge_cache/     # RAG 向量缓存
+├── knowledge_cache/     # RAG 向量缓存（自动生成）
 └── src/
     ├── core.py          # Agent 核心：LLM 对话管理、工具调度、图文输出
     ├── tools.py         # 基础工具（日期、搜索、计算等）
     ├── utils.py         # 工具函数（JSON 模式生成、图片转 HTML）
     ├── signal_tools.py  # 信号处理工具箱（生成/运算/变换/滤波/图像处理）
     ├── signal_buffer.py # 信号缓冲区（跨工具的命名信号存储）
-    └── rag.py           # SimpleRAG：本地嵌入 + 语义检索
+    └── rag.py           # SimpleRAG：TF-IDF 检索（零延迟），可选语义升级
 ```
 
 ### 模块说明
@@ -104,7 +105,27 @@ Agent/
 - **core.py** — Agent 主控，管理对话历史，接收用户输入，调用 LLM，解析 tool_calls，分发到信号处理函数，收集图文结果返回前端
 - **signal_tools.py** — 所有信号处理与图像处理函数的实现，每个函数都有独立的参数说明，处理结果自动存入缓冲区
 - **signal_buffer.py** — 全局单例，以名称-数据键值对存储 numpy 数组及采样率，供所有工具读写
-- **rag.py** — 基于 sentence-transformers 的轻量 RAG，文档分块后编码为向量，查询时余弦相似度召回
+- **rag.py** — 基于 TF-IDF（scikit-learn）的轻量 RAG，字符级 n-gram 适合中文，零延迟加载完全离线；可选 SentenceTransformer 语义升级
+
+## 快速开始
+
+1. **配置 API 密钥**
+   ```bash
+   cp config.example.py config.py
+   # 编辑 config.py，填入你的 DeepSeek API Key
+   ```
+
+2. **启动 Web 服务**
+   ```bash
+   conda activate happy_llm
+   streamlit run web_demo.py
+   ```
+
+3. **命令行演示**
+   ```bash
+   conda activate happy_llm
+   python demo.py
+   ```
 
 ## 环境依赖
 
@@ -121,7 +142,8 @@ Agent/
 | scipy | 滤波器、STFT、Welch PSD、图像处理 |
 | matplotlib | 数据可视化 |
 | pywt | 小波变换 |
+| scikit-learn | RAG TF-IDF 向量检索（零延迟加载） |
 | scikit-image | Canny 边缘检测、图像缩放 |
 | pydub + ffmpeg | m4a 音频解码 |
-| sentence-transformers | RAG 文本嵌入 |
+| sentence-transformers | （可选）RAG 语义检索升级 |
 | PyPDF2 | PDF 转文本 |

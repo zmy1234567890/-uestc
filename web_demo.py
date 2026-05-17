@@ -14,6 +14,7 @@ from pydub import AudioSegment
 import os, sys
 _conda_lib_bin = os.path.join(os.path.dirname(sys.executable), "Library", "bin")
 os.environ["PATH"] = _conda_lib_bin + ";" + os.environ.get("PATH", "")
+from config import DEEPSEEK_API_KEY, OPENAI_BASE_URL
 
 # --- 页面配置 ---
 st.set_page_config(
@@ -25,12 +26,12 @@ st.set_page_config(
 
 # --- OpenAI客户端初始化 ---
 client = OpenAI(
-    api_key=os.getenv("DEEPSEEK_API_KEY"),
-    base_url="https://api.deepseek.com",
+    api_key=DEEPSEEK_API_KEY,
+    base_url=OPENAI_BASE_URL,
     timeout=120,
 )
 
-# --- RAG 初始化 ---
+# --- RAG 初始化（懒加载，不阻塞页面启动） ---
 @st.cache_resource
 def load_rag():
     rag = SimpleRAG()
